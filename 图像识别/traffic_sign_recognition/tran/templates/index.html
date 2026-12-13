@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交通路牌识别系统</title>
+<style>
+*{box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+body{max-width:720px;margin:30px auto;padding:0 20px;color:#222}
+.box{border:1px solid #ddd;padding:20px;border-radius:10px;margin-bottom:20px}
+video,canvas{border:1px solid #999;border-radius:6px;max-width:100%}
+video{transform:scaleX(-1)}
+button{padding:8px 16px;margin:4px;border:none;border-radius:4px;background:#2b7bdd;color:#fff;font-size:14px;cursor:pointer}
+button:disabled{background:#999;cursor:not-allowed}
+#result,#camResult{margin-top:16px;font-size:18px;color:#1954aa;font-weight:bold;overflow-wrap:anywhere}
+.hint{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<h2>交通路牌识别系统</h2>
+<div class="box">
+    <h3>方式一：上传本地图片</h3>
+    <input type="file" id="fileInput" accept="image/*">
+    <button id="btnUpload">上传识别</button>
+    <div id="result"></div>
+</div>
+<div class="box">
+    <h3>方式二：浏览器摄像头拍照识别</h3>
+    <div>
+        <button id="btnOpenCam">打开摄像头</button>
+        <button id="btnShot" disabled>拍照识别</button>
+        <button id="btnCloseCam" disabled>关闭摄像头</button>
+    </div>
+    <p class="hint">打开摄像头需要浏览器授权，请点击允许。</p>
+    <video id="video" autoplay playsinline style="display:block;margin-top:10px;"></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+    <div id="camResult"></div>
+</div>
+<script>
+const fileInput = document.querySelector('#fileInput');
+const btnUpload = document.querySelector('#btnUpload');
+const resultDiv = document.querySelector('#result');
+const video = document.querySelector('#video');
+const canvas = document.querySelector('#canvas');
+const ctx = canvas.getContext('2d');
+const btnOpenCam = document.querySelector('#btnOpenCam');
+const btnShot = document.querySelector('#btnShot');
+const btnCloseCam = document.querySelector('#btnCloseCam');
+const camResult = document.querySelector('#camResult');
+let mediaStream = null;
+
+async function requestPrediction(formData) {
+    const response = await fetch('/predict', {method: 'POST', body: formData});
+    const data = await response.json();
+    if (!response.ok || data.error) {
+        throw new Error(data.error || `请求失败（${response.status}）`);
+    }
+    return data;
+}
+
+btnUpload.onclick = async () => {
+    const file = fileInput.files[0];
+    if (!file) {
+        resultDiv.textContent = '请先选择一张图片';
+        return;
+    }
+    const formData = new FormData();
+    formData.append('image', file);
+    resultDiv.textContent = '识别中...';
+    btnUpload.disabled = true;
+    try {
+        const data = await requestPrediction(formData);
+        resultDiv.textContent = `识别结果：${data.label}，置信度：${data.confidence}%`;
+    } catch (error) {
+        resultDiv.textContent = `识别失败：${error.message}`;
+    } finally {
+        btnUpload.disabled = false;
+    }
+};
+
+btnOpenCam.onclick = async () => {
+    try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: {width: {ideal: 640}, height: {ideal: 480}}
+        });
+        video.srcObject = mediaStream;
+        btnOpenCam.disabled = true;
+        btnShot.disabled = false;
+        btnCloseCam.disabled = false;
+        camResult.textContent = '';
+    } catch (error) {
+        camResult.textContent = `摄像头打开失败，请授权或者检查设备：${error.message}`;
+    }
+};
+
+btnShot.onclick = async () => {
+    if (!video.videoWidth || !video.videoHeight) {
+        camResult.textContent = '摄像头画面尚未就绪，请稍后再试';
+        return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    ctx.save();
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(video, 0, 0);
+    ctx.restore();
+    btnShot.disabled = true;
+    canvas.toBlob(async (blob) => {
+        try {
+            if (!blob) throw new Error('无法生成拍照图片');
+            const formData = new FormData();
+            formData.append('image', blob, 'shot.png');
+            camResult.textContent = '拍照识别中...';
+            const data = await requestPrediction(formData);
+            camResult.textContent = `拍照识别结果：${data.label}，置信度：${data.confidence}%`;
+        } catch (error) {
+            camResult.textContent = `识别失败：${error.message}`;
+        } finally {
+            btnShot.disabled = !mediaStream;
+        }
+    }, 'image/png');
+};
+
+function stopCamera() {
+    if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+        video.srcObject = null;
+    }
+    btnOpenCam.disabled = false;
+    btnShot.disabled = true;
+    btnCloseCam.disabled = true;
+}
+
+btnCloseCam.onclick = stopCamera;
+window.addEventListener('beforeunload', stopCamera);
+</script>
+</body>
+</html>
