@@ -1,0 +1,24 @@
+﻿========================================================================
+ResNet50 ImageNet 预训练权重两阶段微调
+计算设备：cpu
+输入尺寸：128x128，批次大小：16
+类别顺序：['限速50', '禁止通行', '直行', '左转', '注意行人', '其他物体']
+训练集：720 张，测试集：180 张
+------------------------------------------------------------------------
+阶段一：冻结主干，仅训练分类头，共 3 轮
+阶段一 Epoch [01/3] train_loss=0.6861 train_acc=76.94% test_loss=0.3121 test_acc=92.78%
+阶段一 Epoch [02/3] train_loss=0.2140 train_acc=94.58% test_loss=0.2064 test_acc=96.11%
+阶段一 Epoch [03/3] train_loss=0.1418 train_acc=97.08% test_loss=0.1862 test_acc=95.56%
+------------------------------------------------------------------------
+阶段二：解冻全部网络，整体微调，共 7 轮，学习率 0.0001
+阶段二 Epoch [01/7] train_loss=0.1716 train_acc=93.47% test_loss=0.0022 test_acc=100.00%
+阶段二 Epoch [02/7] train_loss=0.0776 train_acc=98.06% test_loss=0.0104 test_acc=99.44%
+阶段二 Epoch [03/7] train_loss=0.0308 train_acc=99.03% test_loss=0.0023 test_acc=100.00%
+阶段二 Epoch [04/7] train_loss=0.0065 train_acc=99.86% test_loss=0.0012 test_acc=100.00%
+阶段二 Epoch [05/7] train_loss=0.0324 train_acc=99.31% test_loss=0.0234 test_acc=99.44%
+阶段二 Epoch [06/7] train_loss=0.0410 train_acc=98.61% test_loss=0.0043 test_acc=100.00%
+阶段二 Epoch [07/7] train_loss=0.0249 train_acc=99.31% test_loss=0.0059 test_acc=99.44%
+========================================================================
+两阶段训练完成，耗时：5.71 分钟
+最终测试准确率：99.44%
+权重已保存：D:\学习\Trae\图像识别\traffic_sign_recognition\tran\checkpoint\finetune_weight.pth

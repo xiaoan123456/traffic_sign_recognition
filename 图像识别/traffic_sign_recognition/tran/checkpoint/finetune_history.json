@@ -1,0 +1,82 @@
+[
+  {
+    "stage": "阶段一",
+    "epoch": 1,
+    "train_loss": 0.686083937353558,
+    "train_accuracy": 0.7694444444444445,
+    "test_loss": 0.31210331320762635,
+    "test_accuracy": 0.9277777777777778
+  },
+  {
+    "stage": "阶段一",
+    "epoch": 2,
+    "train_loss": 0.2139748579925961,
+    "train_accuracy": 0.9458333333333333,
+    "test_loss": 0.2063621817363633,
+    "test_accuracy": 0.9611111111111111
+  },
+  {
+    "stage": "阶段一",
+    "epoch": 3,
+    "train_loss": 0.14177459329366685,
+    "train_accuracy": 0.9708333333333333,
+    "test_loss": 0.18616197630763054,
+    "test_accuracy": 0.9555555555555556
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 1,
+    "train_loss": 0.17159111667165738,
+    "train_accuracy": 0.9347222222222222,
+    "test_loss": 0.0022154392752175528,
+    "test_accuracy": 1.0
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 2,
+    "train_loss": 0.07762035388538303,
+    "train_accuracy": 0.9805555555555555,
+    "test_loss": 0.010428534713315053,
+    "test_accuracy": 0.9944444444444445
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 3,
+    "train_loss": 0.030794281530607905,
+    "train_accuracy": 0.9902777777777778,
+    "test_loss": 0.0022556302247620707,
+    "test_accuracy": 1.0
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 4,
+    "train_loss": 0.006493781695543374,
+    "train_accuracy": 0.9986111111111111,
+    "test_loss": 0.0012303948828856746,
+    "test_accuracy": 1.0
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 5,
+    "train_loss": 0.03243595957416498,
+    "train_accuracy": 0.9930555555555556,
+    "test_loss": 0.02342890460616521,
+    "test_accuracy": 0.9944444444444445
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 6,
+    "train_loss": 0.041047043467147486,
+    "train_accuracy": 0.9861111111111112,
+    "test_loss": 0.004328987139221378,
+    "test_accuracy": 1.0
+  },
+  {
+    "stage": "阶段二",
+    "epoch": 7,
+    "train_loss": 0.02485216065639785,
+    "train_accuracy": 0.9930555555555556,
+    "test_loss": 0.005905960547271307,
+    "test_accuracy": 0.9944444444444445
+  }
+]

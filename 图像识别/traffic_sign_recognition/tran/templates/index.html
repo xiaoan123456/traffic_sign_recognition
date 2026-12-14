@@ -6,7 +6,7 @@
 <title>交通路牌识别系统</title>
 <style>
 *{box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
-body{max-width:720px;margin:30px auto;padding:0 20px;color:#222}
+body{max-width:900px;margin:30px auto;padding:0 20px;color:#222}
 .box{border:1px solid #ddd;padding:20px;border-radius:10px;margin-bottom:20px}
 video,canvas{border:1px solid #999;border-radius:6px;max-width:100%}
 video{transform:scaleX(-1)}
@@ -14,10 +14,24 @@ button{padding:8px 16px;margin:4px;border:none;border-radius:4px;background:#2b7
 button:disabled{background:#999;cursor:not-allowed}
 #result,#camResult{margin-top:16px;font-size:18px;color:#1954aa;font-weight:bold;overflow-wrap:anywhere}
 .hint{color:#666;font-size:13px}
+.prediction-mode label{margin-right:18px}
+#singleModelOptions{display:inline-block;margin-left:24px}
 </style>
 </head>
 <body>
 <h2>交通路牌识别系统</h2>
+<fieldset class="box prediction-mode">
+    <legend>预测模式</legend>
+    <label><input type="radio" name="predictionMode" value="single" checked> 单模型</label>
+    <label><input type="radio" name="predictionMode" value="ensemble"> 集成模型</label>
+    <span id="singleModelOptions">
+        <strong>单模型：</strong>
+        <label><input type="radio" name="modelType" value="teacher"> 教师</label>
+        <label><input type="radio" name="modelType" value="student"> 学生</label>
+        <label><input type="radio" name="modelType" value="scratch"> ResNet50 从零训练</label>
+        <label><input type="radio" name="modelType" value="finetune" checked> ResNet50 预训练微调</label>
+    </span>
+</fieldset>
 <div class="box">
     <h3>方式一：上传本地图片</h3>
     <input type="file" id="fileInput" accept="image/*">
@@ -47,7 +61,24 @@ const btnOpenCam = document.querySelector('#btnOpenCam');
 const btnShot = document.querySelector('#btnShot');
 const btnCloseCam = document.querySelector('#btnCloseCam');
 const camResult = document.querySelector('#camResult');
+const predictionModeRadios = document.querySelectorAll('input[name="predictionMode"]');
+const modelTypeRadios = document.querySelectorAll('input[name="modelType"]');
+const singleModelOptions = document.querySelector('#singleModelOptions');
 let mediaStream = null;
+
+function getPredictionMode() {
+    const mode = document.querySelector('input[name="predictionMode"]:checked').value;
+    if (mode === 'ensemble') return 'ensemble';
+    return document.querySelector('input[name="modelType"]:checked').value;
+}
+
+function updateModelOptions() {
+    const isSingle = document.querySelector('input[name="predictionMode"]:checked').value === 'single';
+    modelTypeRadios.forEach(radio => { radio.disabled = !isSingle; });
+    singleModelOptions.style.opacity = isSingle ? '1' : '0.5';
+}
+
+predictionModeRadios.forEach(radio => radio.addEventListener('change', updateModelOptions));
 
 async function requestPrediction(formData) {
     const response = await fetch('/predict', {method: 'POST', body: formData});
@@ -66,6 +97,7 @@ btnUpload.onclick = async () => {
     }
     const formData = new FormData();
     formData.append('image', file);
+    formData.append('mode', getPredictionMode());
     resultDiv.textContent = '识别中...';
     btnUpload.disabled = true;
     try {
@@ -111,6 +143,7 @@ btnShot.onclick = async () => {
             if (!blob) throw new Error('无法生成拍照图片');
             const formData = new FormData();
             formData.append('image', blob, 'shot.png');
+            formData.append('mode', getPredictionMode());
             camResult.textContent = '拍照识别中...';
             const data = await requestPrediction(formData);
             camResult.textContent = `拍照识别结果：${data.label}，置信度：${data.confidence}%`;

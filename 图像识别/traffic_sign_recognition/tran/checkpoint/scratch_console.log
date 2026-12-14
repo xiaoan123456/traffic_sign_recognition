@@ -1,0 +1,26 @@
+﻿================================================================
+ResNet50 从零训练（weights=None，随机初始化）
+计算设备：cpu
+输入尺寸：128x128，批次大小：16
+训练轮数：15，优化器：Adam，学习率：0.001
+类别顺序：['限速50', '禁止通行', '直行', '左转', '注意行人', '其他物体']
+训练集：720 张，测试集：180 张
+Epoch [01/15] train_loss=2.2732 train_acc=32.64% test_loss=1.6006 test_acc=43.33%
+Epoch [02/15] train_loss=1.5772 train_acc=44.44% test_loss=1.8603 test_acc=41.67%
+Epoch [03/15] train_loss=1.1310 train_acc=57.22% test_loss=1.1788 test_acc=51.11%
+Epoch [04/15] train_loss=0.8150 train_acc=65.56% test_loss=0.8035 test_acc=71.67%
+Epoch [05/15] train_loss=0.6660 train_acc=74.44% test_loss=1.5367 test_acc=63.89%
+Epoch [06/15] train_loss=0.5997 train_acc=79.31% test_loss=0.4866 test_acc=85.00%
+Epoch [07/15] train_loss=0.4370 train_acc=87.64% test_loss=0.4102 test_acc=87.22%
+Epoch [08/15] train_loss=0.2881 train_acc=90.28% test_loss=0.2726 test_acc=91.67%
+Epoch [09/15] train_loss=0.2318 train_acc=92.50% test_loss=0.2862 test_acc=92.22%
+Epoch [10/15] train_loss=0.1924 train_acc=94.44% test_loss=0.0842 test_acc=96.67%
+Epoch [11/15] train_loss=0.2429 train_acc=92.78% test_loss=0.2848 test_acc=92.78%
+Epoch [12/15] train_loss=0.2150 train_acc=94.17% test_loss=0.1384 test_acc=95.56%
+Epoch [13/15] train_loss=0.1745 train_acc=94.31% test_loss=0.0948 test_acc=97.78%
+Epoch [14/15] train_loss=0.1547 train_acc=95.42% test_loss=0.1521 test_acc=96.11%
+Epoch [15/15] train_loss=0.0664 train_acc=98.06% test_loss=0.0822 test_acc=98.33%
+================================================================
+训练完成，耗时：11.87 分钟
+最终测试准确率：98.33%
+权重已保存：D:\学习\Trae\图像识别\traffic_sign_recognition\tran\checkpoint\scratch_weight.pth
